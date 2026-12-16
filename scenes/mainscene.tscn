@@ -1,0 +1,44 @@
+[gd_scene format=4 uid="uid://g7ayiuph8n5"]
+
+[ext_resource type="PackedScene" uid="uid://dcyawds43qoat" path="res://scenes/Player.tscn" id="1_hm37i"]
+[ext_resource type="Texture2D" uid="uid://bfa3buax6e87x" path="res://icon.svg" id="2_golqe"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nx3wj"]
+texture = ExtResource("2_golqe")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mo03n"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_nx3wj")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo03n"]
+size = Vector2(20, 1.015625)
+
+[node name="Main" type="Node" unique_id=1245586300]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=320567273]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=40799694]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAARAAAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_mo03n")
+
+[node name="Node2D" parent="." unique_id=949529021 instance=ExtResource("1_hm37i")]
+position = Vector2(0, 320)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=52716796]
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=441326275]
+position = Vector2(0, 32)
+scale = Vector2(3000, 64)
+shape = SubResource("RectangleShape2D_mo03n")
+
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=736562834]
+position = Vector2(0, 608.5)
+scale = Vector2(3000, 64)
+shape = SubResource("RectangleShape2D_mo03n")
